@@ -234,9 +234,7 @@ func New(database *sql.DB, logger *logging.Logger, options Options) (*Applicatio
 
 	handler := applyMiddleware(
 		mainMux,
-		cspNonce,
-		contentSecurityPolicy,
-		setNoSnifferHeader,
+		securityHeaders,
 		clientCrossSiteCheck(options.AppOrigin, renderer),
 		recoverPanics(logger, renderer),
 	)
